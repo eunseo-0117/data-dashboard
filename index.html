@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>커머스 매출 데이터 분석 대시보드</title>
+  <title>커머스 매출 데이터 분석 대시보드 — UX 개선</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,17 +12,25 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg-canvas: #f3f4f6;
-      --card-bg: #ffffff;
-      --border-color: #d1d5db;
-      --navy-header: #061875;
-      --blue-bar: #0c84ff;
-      --navy-bar: #071b82;
-      --orange-line: #e35d1e;
-      --purple-slice: #72097b;
-      --kpi-red: #db4437;
-      --text-main: #1f2937;
-      --text-sub: #6b7280;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-light: #E2E8F0;
+      --border-focus: #94A3B8;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-blue: #2563EB;
+      --accent-blue-soft: #EFF6FF;
+      --accent-teal: #0D9488;
+      --accent-teal-soft: #F0FDFA;
+      --accent-amber: #D97706;
+      --accent-amber-soft: #FFFBEB;
+      --accent-indigo: #4F46E5;
+      --accent-purple: #7C3AED;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
     * {
@@ -31,270 +39,484 @@
       padding: 0;
     }
 
-    body {
+    html, body {
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-main);
-      padding: 14px 18px 24px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .dashboard-container {
-      max-width: 1440px;
+    .dashboard {
+      max-width: 1360px;
       margin: 0 auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    /* 상단 타이틀 & KPI & 슬라이서 영역 */
-    .top-section {
-      display: grid;
-      grid-template-columns: 330px 1fr 410px;
-      gap: 14px;
-      align-items: stretch;
-      margin-bottom: 12px;
-    }
-
-    .title-pill {
-      background-color: #000000;
-      color: #ffffff;
-      border: 2px solid #2b6cb0;
-      border-radius: 14px;
+    /* 1. 상단 헤더: 권위 & 명확성 */
+    .header-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      height: 62px;
-      align-self: start;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      align-self: end;
-    }
-
-    .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px 8px;
-      text-align: center;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 92px;
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #4b5563;
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 23px;
-      font-weight: 800;
-      color: var(--kpi-red);
-      letter-spacing: -0.5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* 우측 슬라이서 패널 */
-    .slicer-area {
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .slicers-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .header-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-mark {
+      width: 4px;
+      height: 28px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-teal));
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-blue-soft);
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .scope-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .slicer-box {
-      background: transparent;
-      padding: 2px 4px;
-    }
-
-    .slicer-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .slicer-list {
-      max-height: 76px;
-      overflow-y: auto;
-      padding-right: 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .slicer-list::-webkit-scrollbar {
-      width: 5px;
-    }
-    .slicer-list::-webkit-scrollbar-track {
-      background: #e5e7eb;
-      border-radius: 3px;
-    }
-    .slicer-list::-webkit-scrollbar-thumb {
-      background: #6b7280;
-      border-radius: 3px;
-    }
-
-    .slicer-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: #1f2937;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slicer-item input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 12px;
-      height: 12px;
-      border: 1.5px solid #4b5563;
-      border-radius: 2px;
-      background: #fff;
-      cursor: pointer;
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .slicer-item input[type="checkbox"]:checked {
-      background: #111827;
-      border-color: #111827;
-    }
-
-    .slicer-item span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toolbar-row {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .tool-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 5px;
-      padding: 4px 9px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #374151;
-      cursor: pointer;
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
     }
 
-    .tool-btn:hover {
-      background: #f9fafb;
-      border-color: #9ca3af;
+    .btn:hover {
+      background: var(--bg-subtle);
+      color: #0F172A;
+      border-color: var(--border-focus);
     }
 
-    .tool-btn.active-badge {
-      background: #eff6ff;
-      border-color: #93c5fd;
-      color: #1d4ed8;
+    .btn-primary-soft {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E3A8A;
     }
 
-    /* 차트 그리드 영역 */
+    .btn-primary-soft:hover {
+      background: #DBEAFE;
+      border-color: #93C5FD;
+    }
+
+    /* 2. 인지 부하를 줄인 통합 필터 바 (선택 설계 & 피츠의 법칙) */
+    .filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .dropdown-trigger {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+    }
+
+    .dropdown-trigger:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card);
+    }
+
+    .dropdown-trigger.has-selection {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      color: #1E40AF;
+      font-weight: 600;
+    }
+
+    .dropdown-trigger span.label-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+      padding: 6px;
+      z-index: 50;
+      display: none;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dropdown-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dropdown-option:hover {
+      background: var(--bg-subtle);
+    }
+
+    .dropdown-option input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .active-chips-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .active-chips-row.hidden {
+      display: none;
+    }
+
+    .chip-prefix {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .filter-chip:hover {
+      background: #E2E8F0;
+    }
+
+    /* 3. 행동경제학 기반 핵심 인사이트 요약 배너 (현저성 & 프레이밍) */
+    .insight-banner {
+      background: linear-gradient(90deg, #EFF6FF 0%, #F0FDFA 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #1E293B;
+      flex-wrap: wrap;
+    }
+
+    .insight-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .insight-badge {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .insight-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* 4. KPI 카드 (앵커링 & 준거점 제공) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .kpi-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-blue {
+      background: var(--accent-blue-soft);
+      color: #1D4ED8;
+    }
+
+    .badge-teal {
+      background: var(--accent-teal-soft);
+      color: #0F766E;
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-soft);
+      color: #B45309;
+    }
+
+    .badge-slate {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-bar-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .rating-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F59E0B, #D97706);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 5. 차트 그리드 (게슈탈트 근접성/유사성 & F-패턴 시선 흐름) */
     .mid-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 14px;
     }
 
     .bot-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 14px;
     }
 
     .chart-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 14px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      gap: 10px;
     }
 
-    .chart-header {
-      background-color: var(--navy-header);
-      color: #ffffff;
-      text-align: center;
-      font-size: 15.5px;
+    .chart-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      font-size: 14.5px;
       font-weight: 700;
-      padding: 9px 12px;
-      letter-spacing: -0.3px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
 
-    .chart-legend-bar {
+    .chart-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .legend-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 8px 14px 2px;
-      font-size: 11px;
-      color: #4b5563;
-      font-weight: 500;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
     .legend-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      display: inline-block;
+      flex-shrink: 0;
     }
 
     .chart-body {
       position: relative;
-      padding: 6px 14px 12px;
-      height: 235px;
+      height: 250px;
       width: 100%;
     }
 
-    .donut-body {
-      height: 262px;
-      padding: 10px 12px 14px;
+    .chart-body-tall {
+      height: 270px;
     }
 
-    /* 반응형 대응 */
-    @media (max-width: 1200px) {
-      .top-section {
-        grid-template-columns: 1fr;
+    .donut-body {
+      height: 235px;
+    }
+
+    @media (max-width: 1180px) {
+      .filter-controls {
+        grid-template-columns: 1fr 1fr;
       }
-      .title-pill {
-        width: 100%;
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .mid-grid, .bot-grid {
         grid-template-columns: 1fr;
@@ -303,116 +525,193 @@
   </style>
 </head>
 <body>
-  <div class="dashboard-container">
-    <!-- 상단 헤더 & KPI & 슬라이서 -->
-    <div class="top-section">
-      <div class="title-pill">커머스 매출 데이터 분석</div>
+  <div class="dashboard">
+    <!-- 상단 헤더 -->
+    <header class="header-bar">
+      <div class="header-title-group">
+        <div class="header-mark"></div>
+        <h1 class="header-title">커머스 매출 데이터 분석</h1>
+        <span class="scope-pill" id="filterStatus">
+          <span class="scope-dot"></span>
+          <span>전체 450건 (100%)</span>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnReset" title="모든 필터 해제">필터 초기화</button>
+        <label class="btn btn-primary-soft" for="excelUpload" title="새 엑셀 파일(.xlsx) 불러오기">
+          엑셀 데이터 교체
+          <input type="file" id="excelUpload" accept=".xlsx,.xls" style="display:none;" />
+        </label>
+      </div>
+    </header>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">총 매출액(원)</div>
-          <div class="kpi-value" id="kpiRevenue">0</div>
+    <!-- 통합 필터 바 -->
+    <section class="filter-bar" aria-label="데이터 필터">
+      <div class="filter-controls">
+        <div class="filter-group" data-filter="region">
+          <span class="filter-label">권역 구분</span>
+          <button type="button" class="dropdown-trigger" id="triggerRegion">
+            <span class="label-text">전체 권역</span>
+            <span>▾</span>
+          </button>
+          <div class="dropdown-menu" id="menuRegion"></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">총 영업이익(원)</div>
-          <div class="kpi-value" id="kpiProfit">0</div>
+        <div class="filter-group" data-filter="channel">
+          <span class="filter-label">판매채널</span>
+          <button type="button" class="dropdown-trigger" id="triggerChannel">
+            <span class="label-text">전체 채널</span>
+            <span>▾</span>
+          </button>
+          <div class="dropdown-menu" id="menuChannel"></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">총 판매수량</div>
-          <div class="kpi-value" id="kpiQty">0</div>
+        <div class="filter-group" data-filter="marketing">
+          <span class="filter-label">마케팅 유입경로</span>
+          <button type="button" class="dropdown-trigger" id="triggerMarketing">
+            <span class="label-text">전체 유입경로</span>
+            <span>▾</span>
+          </button>
+          <div class="dropdown-menu" id="menuMarketing"></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">평균 리뷰 평점</div>
-          <div class="kpi-value" id="kpiRating">0.00</div>
+        <div style="font-size:11.5px; color:var(--text-muted); padding-bottom:8px;">
+          차트 막대·도넛 클릭 시 교차 필터링
         </div>
       </div>
+      <div class="active-chips-row hidden" id="activeChipsRow"></div>
+    </section>
 
-      <div class="slicer-area">
-        <div class="slicers-row">
-          <div class="slicer-box">
-            <div class="slicer-title">권역 구분</div>
-            <div class="slicer-list" id="slicerRegion"></div>
-          </div>
-          <div class="slicer-box">
-            <div class="slicer-title">판매채널</div>
-            <div class="slicer-list" id="slicerChannel"></div>
-          </div>
-          <div class="slicer-box">
-            <div class="slicer-title">마케팅유입경로</div>
-            <div class="slicer-list" id="slicerMarketing"></div>
-          </div>
-        </div>
-
-        <div class="toolbar-row">
-          <span id="filterStatus" class="tool-btn active-badge" style="cursor:default;">전체 데이터 (450건)</span>
-          <button class="tool-btn" id="btnReset" title="모든 필터 해제">필터 초기화</button>
-          <label class="tool-btn" for="excelUpload" title="새 엑셀 파일(.xlsx) 불러오기">
-            엑셀 교체
-            <input type="file" id="excelUpload" accept=".xlsx,.xls" style="display:none;" />
-          </label>
-        </div>
+    <!-- 핵심 인사이트 요약 배너 -->
+    <section class="insight-banner" aria-label="핵심 인사이트">
+      <div class="insight-main">
+        <span class="insight-badge">핵심 요약</span>
+        <span id="insightText">데이터를 분석하는 중입니다...</span>
       </div>
-    </div>
+      <span class="insight-hint" id="insightSub">영업이익률 기준 자동 요약</span>
+    </section>
+
+    <!-- KPI 카드 (준거점 포함) -->
+    <section class="kpi-grid" aria-label="핵심 성과 지표">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">총 매출액</span>
+          <span class="kpi-badge badge-blue" id="kpiRevShare">전체 대비 100%</span>
+        </div>
+        <div class="kpi-value" id="kpiRevenue">0원</div>
+        <div class="kpi-sub" id="kpiAov">주문당 평균 매출 0원</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">총 영업이익</span>
+          <span class="kpi-badge badge-teal" id="kpiMarginBadge">이익률 0.0%</span>
+        </div>
+        <div class="kpi-value" id="kpiProfit">0원</div>
+        <div class="kpi-sub" id="kpiProfitPerOrder">주문당 평균 이익 0원</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">총 판매수량</span>
+          <span class="kpi-badge badge-slate" id="kpiOrderCount">0건 주문</span>
+        </div>
+        <div class="kpi-value" id="kpiQty">0개</div>
+        <div class="kpi-sub" id="kpiQtyPerOrder">건당 평균 0.00개</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">평균 리뷰 평점</span>
+          <span class="kpi-badge badge-amber" id="kpiRatingBadge">5.00 만점</span>
+        </div>
+        <div class="kpi-value" id="kpiRating">0.00</div>
+        <div class="rating-bar-track">
+          <div class="rating-bar-fill" id="kpiRatingBar" style="width: 0%;"></div>
+        </div>
+      </article>
+    </section>
 
     <!-- 중단 2열 차트 -->
-    <div class="mid-grid">
-      <div class="chart-card">
-        <div class="chart-header">채널별 총 매출액 & 총 영업이익</div>
-        <div class="chart-legend-bar">
-          <span class="legend-item"><span class="legend-dot" style="background:#0c84ff;"></span>합계 실매출액(원)계</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#071b82;"></span>합계 영업이익(원)계</span>
+    <section class="mid-grid">
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <h2 class="chart-title">채널별 매출액 및 영업이익</h2>
+            <p class="chart-subtitle">매출 규모와 수익성 동시 비교 (클릭하여 필터)</p>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span>실매출액</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#0D9488;"></span>영업이익</span>
+          </div>
         </div>
-        <div class="chart-body">
+        <div class="chart-body chart-body-tall">
           <canvas id="channelChart"></canvas>
         </div>
-      </div>
+      </article>
 
-      <div class="chart-card">
-        <div class="chart-header">상품별 총 매출액 & 총 영업이익</div>
-        <div class="chart-legend-bar">
-          <span class="legend-item"><span class="legend-dot" style="background:#0c84ff;"></span>합계 실매출액(원)계</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#071b82;"></span>합계 영업이익(원)계</span>
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <h2 class="chart-title">상품별 매출액 및 영업이익 순위</h2>
+            <p class="chart-subtitle">가로 막대 정렬로 상품명 가독성 최적화</p>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span>실매출액</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#0D9488;"></span>영업이익</span>
+          </div>
         </div>
-        <div class="chart-body">
+        <div class="chart-body chart-body-tall">
           <canvas id="productChart"></canvas>
         </div>
-      </div>
-    </div>
+      </article>
+    </section>
 
     <!-- 하단 3열 차트 -->
-    <div class="bot-grid">
-      <div class="chart-card">
-        <div class="chart-header">카테고별 매출액 & 영업이익 / 판매 수량</div>
-        <div class="chart-legend-bar">
-          <span class="legend-item"><span class="legend-dot" style="background:#0c84ff;"></span>합계 실매출액(원)계</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#071b82;"></span>합계 영업이익(원)계</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#e35d1e;"></span>합계 판매수량계</span>
+    <section class="bot-grid">
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <h2 class="chart-title">카테고리별 매출액 · 영업이익 / 판매수량</h2>
+            <p class="chart-subtitle">금액(막대)과 수량 추이(선) 결합 분석</p>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span>실매출액</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#0D9488;"></span>영업이익</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span>판매수량</span>
+          </div>
         </div>
-        <div class="chart-body">
+        <div class="chart-body donut-body">
           <canvas id="categoryChart"></canvas>
         </div>
-      </div>
+      </article>
 
-      <div class="chart-card">
-        <div class="chart-header">연령대별 판매 수량</div>
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <h2 class="chart-title">연령대별 판매수량 비중</h2>
+            <p class="chart-subtitle">핵심 구매 연령층 분포</p>
+          </div>
+        </div>
         <div class="chart-body donut-body">
           <canvas id="ageChart"></canvas>
         </div>
-      </div>
+      </article>
 
-      <div class="chart-card">
-        <div class="chart-header">회원등급별 총 매출액</div>
+      <article class="chart-card">
+        <div class="chart-card-head">
+          <div>
+            <h2 class="chart-title">회원등급별 매출 비중</h2>
+            <p class="chart-subtitle">충성 고객 매출 기여도</p>
+          </div>
+        </div>
         <div class="chart-body donut-body">
           <canvas id="gradeChart"></canvas>
         </div>
-      </div>
-    </div>
+      </article>
+    </section>
   </div>
 
   <script>
     Chart.register(ChartDataLabels);
 
-    // 1. 첨부된 엑셀(커머스_판매데이터 450건) 압축 내장 데이터
     const DICT = {
       r: ['수도권', '영남권', '충청권', '호남권'],
       ch: ['자사몰(웹/앱)', '무신사 뷰티', '올리브영 온·오프라인', '네이버 스마트스토어', '쿠팡 로켓배송'],
@@ -505,7 +804,6 @@
       rating: r[10]
     }));
 
-    // 2. 상태 관리 (슬라이서 + 차트 클릭 교차 필터링)
     const state = {
       region: new Set(),
       channel: new Set(),
@@ -516,58 +814,80 @@
       grade: null
     };
 
-    // 차트 인스턴스 보관
     const charts = {};
-
-    // 숫자 포맷 유틸
     const fmtNum = (n) => Math.round(n).toLocaleString('ko-KR');
-    const fmtMillion = (v) => {
-      if (v === 0) return '0.0백만';
-      return (v / 1000000).toFixed(1) + '백만';
-    };
-    const fmtDonutMillion = (v) => {
-      return Math.round(v / 1000000) + '백만';
+    const fmtCompactWon = (v) => {
+      if (v === 0) return '0';
+      if (v >= 1000000) return (v / 1000000).toFixed(1) + '백만';
+      if (v >= 10000) return Math.round(v / 10000) + '만';
+      return fmtNum(v);
     };
 
-    // 3. 슬라이서 렌더링
+    // 드롭다운 토글 관리
+    document.querySelectorAll('.dropdown-trigger').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const menu = btn.nextElementSibling;
+        const isOpen = menu.classList.contains('open');
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+        if (!isOpen) menu.classList.add('open');
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+    });
+
     function renderSlicers() {
       const configs = [
-        { elId: 'slicerRegion', key: 'region', items: [...new Set(rawData.map(d => d.region))] },
-        { elId: 'slicerChannel', key: 'channel', items: [...new Set(rawData.map(d => d.channel))] },
-        { elId: 'slicerMarketing', key: 'marketing', items: [...new Set(rawData.map(d => d.marketing))] }
+        { menuId: 'menuRegion', triggerId: 'triggerRegion', key: 'region', defaultText: '전체 권역', items: [...new Set(rawData.map(d => d.region))] },
+        { menuId: 'menuChannel', triggerId: 'triggerChannel', key: 'channel', defaultText: '전체 채널', items: [...new Set(rawData.map(d => d.channel))] },
+        { menuId: 'menuMarketing', triggerId: 'triggerMarketing', key: 'marketing', defaultText: '전체 유입경로', items: [...new Set(rawData.map(d => d.marketing))] }
       ];
 
       configs.forEach(cfg => {
-        const container = document.getElementById(cfg.elId);
-        container.innerHTML = '';
+        const menu = document.getElementById(cfg.menuId);
+        const trigger = document.getElementById(cfg.triggerId);
+        menu.innerHTML = '';
+        menu.addEventListener('click', e => e.stopPropagation());
+
         cfg.items.forEach(val => {
           const label = document.createElement('label');
-          label.className = 'slicer-item';
-          label.title = val;
-
+          label.className = 'dropdown-option';
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.checked = state[cfg.key].has(val);
           cb.addEventListener('change', () => {
-            if (cb.checked) {
-              state[cfg.key].add(val);
-            } else {
-              state[cfg.key].delete(val);
-            }
+            if (cb.checked) state[cfg.key].add(val);
+            else state[cfg.key].delete(val);
+            updateTriggerLabel(cfg);
             updateDashboard();
           });
-
           const span = document.createElement('span');
           span.textContent = val;
-
           label.appendChild(cb);
           label.appendChild(span);
-          container.appendChild(label);
+          menu.appendChild(label);
         });
+        updateTriggerLabel(cfg);
       });
     }
 
-    // 4. 데이터 필터링
+    function updateTriggerLabel(cfg) {
+      const trigger = document.getElementById(cfg.triggerId);
+      const labelSpan = trigger.querySelector('.label-text');
+      const selected = [...state[cfg.key]];
+      if (selected.length === 0) {
+        labelSpan.textContent = cfg.defaultText;
+        trigger.classList.remove('has-selection');
+      } else if (selected.length === 1) {
+        labelSpan.textContent = selected[0];
+        trigger.classList.add('has-selection');
+      } else {
+        labelSpan.textContent = `${selected[0]} 외 ${selected.length - 1}건`;
+        trigger.classList.add('has-selection');
+      }
+    }
+
     function getFilteredData() {
       return rawData.filter(d => {
         if (state.region.size > 0 && !state.region.has(d.region)) return false;
@@ -581,14 +901,11 @@
       });
     }
 
-    // 그룹 집계 헬퍼
     function groupBy(data, key) {
       const map = new Map();
       data.forEach(d => {
         const k = d[key];
-        if (!map.has(k)) {
-          map.set(k, { key: k, revenue: 0, profit: 0, qty: 0 });
-        }
+        if (!map.has(k)) map.set(k, { key: k, revenue: 0, profit: 0, qty: 0 });
         const item = map.get(k);
         item.revenue += d.revenue;
         item.profit += d.profit;
@@ -597,155 +914,176 @@
       return Array.from(map.values());
     }
 
-    // 줄바꿈 라벨 헬퍼
-    function wrapLabel(str, maxLen = 8) {
-      if (str.length <= maxLen) return str;
-      const words = str.split(' ');
-      if (words.length > 1) {
-        const lines = [];
-        let cur = '';
-        words.forEach(w => {
-          if ((cur + ' ' + w).trim().length <= maxLen) {
-            cur = (cur + ' ' + w).trim();
-          } else {
-            if (cur) lines.push(cur);
-            cur = w;
-          }
-        });
-        if (cur) lines.push(cur);
-        return lines;
+    function renderActiveChips() {
+      const row = document.getElementById('activeChipsRow');
+      const chips = [];
+      state.region.forEach(v => chips.push({ label: `권역: ${v}`, clear: () => { state.region.delete(v); } }));
+      state.channel.forEach(v => chips.push({ label: `채널: ${v}`, clear: () => { state.channel.delete(v); } }));
+      state.marketing.forEach(v => chips.push({ label: `유입: ${v}`, clear: () => { state.marketing.delete(v); } }));
+      if (state.category) chips.push({ label: `카테고리: ${state.category}`, clear: () => { state.category = null; } });
+      if (state.product) chips.push({ label: `상품: ${state.product}`, clear: () => { state.product = null; } });
+      if (state.age) chips.push({ label: `연령: ${state.age}`, clear: () => { state.age = null; } });
+      if (state.grade) chips.push({ label: `등급: ${state.grade}`, clear: () => { state.grade = null; } });
+
+      if (chips.length === 0) {
+        row.classList.add('hidden');
+        row.innerHTML = '';
+        return;
       }
-      return [str.slice(0, maxLen), str.slice(maxLen)];
+
+      row.classList.remove('hidden');
+      row.innerHTML = '<span class="chip-prefix">적용 중인 필터:</span>';
+      chips.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-chip';
+        btn.innerHTML = `<span>${ch.label}</span><span style="color:#64748B;">×</span>`;
+        btn.addEventListener('click', () => {
+          ch.clear();
+          renderSlicers();
+          updateDashboard();
+        });
+        row.appendChild(btn);
+      });
     }
 
-    // 도넛 중앙 텍스트 플러그인
     const centerTextPlugin = {
       id: 'centerTextPlugin',
       afterDraw(chart) {
         const text = chart.config.options.plugins.centerText?.text;
+        const sub = chart.config.options.plugins.centerText?.sub;
         if (!text) return;
         const { ctx, chartArea } = chart;
         if (!chartArea) return;
         const centerX = (chartArea.left + chartArea.right) / 2;
         const centerY = (chartArea.top + chartArea.bottom) / 2;
-
         ctx.save();
-        ctx.font = '800 22px "Noto Sans KR", sans-serif';
-        ctx.fillStyle = '#111827';
+        ctx.font = '800 18px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#0F172A';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(text, centerX, centerY);
+        ctx.fillText(text, centerX, sub ? centerY - 7 : centerY);
+        if (sub) {
+          ctx.font = '500 10.5px "Noto Sans KR", sans-serif';
+          ctx.fillStyle = '#64748B';
+          ctx.fillText(sub, centerX, centerY + 12);
+        }
         ctx.restore();
       }
     };
     Chart.register(centerTextPlugin);
 
-    // 5. 전체 대시보드 렌더링 및 업데이트
     function updateDashboard() {
       const filtered = getFilteredData();
-
-      // 상태 뱃지 업데이트
-      const activeTags = [];
-      if (state.region.size) activeTags.push([...state.region].join(','));
-      if (state.channel.size) activeTags.push([...state.channel].join(','));
-      if (state.marketing.size) activeTags.push([...state.marketing].join(','));
-      if (state.category) activeTags.push(state.category);
-      if (state.product) activeTags.push(state.product);
-      if (state.age) activeTags.push(state.age);
-      if (state.grade) activeTags.push(state.grade);
-
-      const statusEl = document.getElementById('filterStatus');
-      statusEl.textContent = activeTags.length
-        ? `필터 적용중 (${filtered.length}건)`
-        : `전체 데이터 (${filtered.length}건)`;
-
-      // KPI 계산
+      const allRev = rawData.reduce((s, d) => s + d.revenue, 0);
       const totalRev = filtered.reduce((s, d) => s + d.revenue, 0);
       const totalProf = filtered.reduce((s, d) => s + d.profit, 0);
       const totalQty = filtered.reduce((s, d) => s + d.qty, 0);
       const avgRating = filtered.length
-        ? (filtered.reduce((s, d) => s + d.rating, 0) / filtered.length).toFixed(2)
-        : '0.00';
+        ? (filtered.reduce((s, d) => s + d.rating, 0) / filtered.length)
+        : 0;
 
-      document.getElementById('kpiRevenue').textContent = fmtNum(totalRev);
-      document.getElementById('kpiProfit').textContent = fmtNum(totalProf);
-      document.getElementById('kpiQty').textContent = fmtNum(totalQty);
-      document.getElementById('kpiRating').textContent = avgRating;
+      const marginPct = totalRev > 0 ? ((totalProf / totalRev) * 100).toFixed(1) : '0.0';
+      const revSharePct = allRev > 0 ? ((totalRev / allRev) * 100).toFixed(1) : '0.0';
+      const aov = filtered.length > 0 ? totalRev / filtered.length : 0;
+      const profitPerOrder = filtered.length > 0 ? totalProf / filtered.length : 0;
+      const qtyPerOrder = filtered.length > 0 ? (totalQty / filtered.length).toFixed(2) : '0.00';
 
-      // (A) 채널별 총 매출액 & 총 영업이익
+      // 상단 상태 배지
+      const statusEl = document.getElementById('filterStatus');
+      const countPct = rawData.length ? Math.round((filtered.length / rawData.length) * 100) : 0;
+      statusEl.innerHTML = `<span class="scope-dot"></span><span>${filtered.length === rawData.length ? '전체' : '필터링'} ${fmtNum(filtered.length)}건 (${countPct}%)</span>`;
+
+      renderActiveChips();
+
+      // KPI 업데이트
+      document.getElementById('kpiRevenue').textContent = `${fmtNum(totalRev)}원`;
+      document.getElementById('kpiRevShare').textContent = `전체 대비 ${revSharePct}%`;
+      document.getElementById('kpiAov').textContent = `주문당 평균 매출 ${fmtNum(aov)}원`;
+
+      document.getElementById('kpiProfit').textContent = `${fmtNum(totalProf)}원`;
+      document.getElementById('kpiMarginBadge').textContent = `이익률 ${marginPct}%`;
+      document.getElementById('kpiProfitPerOrder').textContent = `주문당 평균 이익 ${fmtNum(profitPerOrder)}원`;
+
+      document.getElementById('kpiQty').textContent = `${fmtNum(totalQty)}개`;
+      document.getElementById('kpiOrderCount').textContent = `${fmtNum(filtered.length)}건 주문`;
+      document.getElementById('kpiQtyPerOrder').textContent = `건당 평균 ${qtyPerOrder}개`;
+
+      document.getElementById('kpiRating').textContent = avgRating.toFixed(2);
+      document.getElementById('kpiRatingBar').style.width = `${Math.min(100, (avgRating / 5) * 100)}%`;
+
+      // 차트 데이터 집계
       const chData = groupBy(filtered, 'channel').sort((a, b) => b.revenue - a.revenue);
-      renderBarChart('channelChart', chData, 'channel', false);
-
-      // (B) 상품별 총 매출액 & 총 영업이익
       const prodData = groupBy(filtered, 'product').sort((a, b) => b.revenue - a.revenue);
-      renderBarChart('productChart', prodData, 'product', true);
-
-      // (C) 카테고리별 매출액 & 영업이익 / 판매 수량
       const catData = groupBy(filtered, 'category').sort((a, b) => b.revenue - a.revenue);
+
+      // 핵심 인사이트 요약 (살리언스 & 정신적 암산 제거)
+      if (filtered.length > 0 && chData.length > 0 && prodData.length > 0) {
+        const topCh = chData[0];
+        const topProd = prodData[0];
+        const topChShare = totalRev > 0 ? ((topCh.revenue / totalRev) * 100).toFixed(1) : '0.0';
+        document.getElementById('insightText').innerHTML =
+          `<strong>${topCh.key}</strong> 채널이 전체 매출의 <strong>${topChShare}%</strong>를 견인하고 있으며, 최고 매출 상품은 <strong>${topProd.key}</strong>입니다. 평균 영업이익률은 <strong>${marginPct}%</strong>입니다.`;
+      } else {
+        document.getElementById('insightText').textContent = '선택한 필터 조건에 해당하는 데이터가 없습니다.';
+      }
+
+      renderChannelBarChart('channelChart', chData);
+      renderHorizontalProductChart('productChart', prodData);
       renderComboChart('categoryChart', catData);
 
-      // (D) 연령대별 판매 수량 (도넛)
       const ageOrder = ['20대 초반(대학생)', '20대 후반(사회초년생)', '30대', '40대 이상'];
       const ageRaw = groupBy(filtered, 'age');
-      const ageData = ageOrder
-        .map(k => ageRaw.find(x => x.key === k) || { key: k, qty: 0, revenue: 0 })
-        .filter(x => x.qty > 0);
-      renderDonutChart('ageChart', ageData, 'qty', 'age', ['#0c84ff', '#071b82', '#e35d1e', '#72097b'], fmtNum(totalQty), false);
+      const ageData = ageOrder.map(k => ageRaw.find(x => x.key === k) || { key: k, qty: 0, revenue: 0 }).filter(x => x.qty > 0);
+      renderDonutChart('ageChart', ageData, 'qty', 'age', ['#2563EB', '#0D9488', '#F59E0B', '#7C3AED'], fmtNum(totalQty) + '개', '총 판매수량', false);
 
-      // (E) 회원등급별 총 매출액 (도넛)
       const gradeOrder = ['일반회원', 'VIP회원', '신규회원'];
       const gradeRaw = groupBy(filtered, 'grade');
-      const gradeData = gradeOrder
-        .map(k => gradeRaw.find(x => x.key === k) || { key: k, qty: 0, revenue: 0 })
-        .filter(x => x.revenue > 0);
-      renderDonutChart('gradeChart', gradeData, 'revenue', 'grade', ['#0c84ff', '#e35d1e', '#071b82'], fmtDonutMillion(totalRev), true);
+      const gradeData = gradeOrder.map(k => gradeRaw.find(x => x.key === k) || { key: k, qty: 0, revenue: 0 }).filter(x => x.revenue > 0);
+      renderDonutChart('gradeChart', gradeData, 'revenue', 'grade', ['#2563EB', '#0D9488', '#64748B'], fmtCompactWon(totalRev), '총 매출액', true);
     }
 
-    // 묶은 세로 막대형 차트 (채널별 / 상품별)
-    function renderBarChart(canvasId, dataset, filterKey, wrapX) {
+    function renderChannelBarChart(canvasId, dataset) {
       if (charts[canvasId]) charts[canvasId].destroy();
-
-      const labels = dataset.map(d => wrapX ? wrapLabel(d.key, 6) : d.key);
       const rawKeys = dataset.map(d => d.key);
+      const shortLabels = rawKeys.map(k => k.replace(' 온·오프라인', '').replace(' 로켓배송', '').replace(' 스마트스토어', ''));
       const revValues = dataset.map(d => d.revenue);
       const profValues = dataset.map(d => d.profit);
-
       const ctx = document.getElementById(canvasId).getContext('2d');
+
       charts[canvasId] = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels,
+          labels: shortLabels,
           datasets: [
             {
-              label: '합계 실매출액(원)계',
+              label: '실매출액',
               data: revValues,
-              backgroundColor: rawKeys.map(k =>
-                state[filterKey] && state[filterKey] !== k ? 'rgba(12, 132, 255, 0.3)' : '#0c84ff'
-              ),
-              borderRadius: 2,
-              barPercentage: 0.85,
-              categoryPercentage: 0.72
+              backgroundColor: '#2563EB',
+              borderRadius: 4,
+              barPercentage: 0.78,
+              categoryPercentage: 0.7
             },
             {
-              label: '합계 영업이익(원)계',
+              label: '영업이익',
               data: profValues,
-              backgroundColor: rawKeys.map(k =>
-                state[filterKey] && state[filterKey] !== k ? 'rgba(7, 27, 130, 0.3)' : '#071b82'
-              ),
-              borderRadius: 2,
-              barPercentage: 0.85,
-              categoryPercentage: 0.72
+              backgroundColor: '#0D9488',
+              borderRadius: 4,
+              barPercentage: 0.78,
+              categoryPercentage: 0.7
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 22, left: 4, right: 8, bottom: 0 } },
+          layout: { padding: { top: 20, left: 0, right: 4, bottom: 0 } },
           onClick: (_, elements) => {
             if (!elements.length) return;
             const clickedKey = rawKeys[elements[0].index];
-            state[filterKey] = (state[filterKey] === clickedKey) ? null : clickedKey;
+            if (state.channel.has(clickedKey)) state.channel.delete(clickedKey);
+            else state.channel.add(clickedKey);
+            renderSlicers();
             updateDashboard();
           },
           plugins: {
@@ -759,33 +1097,28 @@
             datalabels: {
               anchor: 'end',
               align: 'end',
-              offset: 1,
-              color: '#374151',
-              font: { size: wrapX ? 9.5 : 10, weight: '600' },
-              formatter: (v) => fmtNum(v)
+              offset: 2,
+              color: '#475569',
+              font: { size: 10, weight: '600' },
+              formatter: (v) => fmtCompactWon(v)
             }
           },
           scales: {
             x: {
               grid: { display: false },
               border: { display: false },
-              ticks: {
-                color: '#374151',
-                font: { size: wrapX ? 10 : 11, weight: '500' },
-                maxRotation: 0,
-                autoSkip: false
-              }
+              ticks: { color: '#334155', font: { size: 11, weight: '600' } }
             },
             y: {
               beginAtZero: true,
-              suggestedMax: Math.max(...revValues, 100000) * 1.16,
+              suggestedMax: Math.max(...revValues, 100000) * 1.18,
               border: { display: false },
-              grid: { color: '#eef0f3' },
+              grid: { color: '#F1F5F9' },
               ticks: {
                 maxTicksLimit: 4,
-                color: '#6b7280',
-                font: { size: 10 },
-                callback: (v) => fmtMillion(v)
+                color: '#64748B',
+                font: { size: 10.5 },
+                callback: (v) => fmtCompactWon(v)
               }
             }
           }
@@ -793,92 +1126,167 @@
       });
     }
 
-    // 콤보 차트 (카테고리별 매출액 & 영업이익 / 판매 수량)
+    // F-패턴 가로 막대 차트 (상품명 가독성 향상)
+    function renderHorizontalProductChart(canvasId, dataset) {
+      if (charts[canvasId]) charts[canvasId].destroy();
+      const rawKeys = dataset.map(d => d.key);
+      const revValues = dataset.map(d => d.revenue);
+      const profValues = dataset.map(d => d.profit);
+      const ctx = document.getElementById(canvasId).getContext('2d');
+
+      charts[canvasId] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rawKeys,
+          datasets: [
+            {
+              label: '실매출액',
+              data: revValues,
+              backgroundColor: rawKeys.map(k =>
+                state.product && state.product !== k ? 'rgba(37, 99, 235, 0.25)' : '#2563EB'
+              ),
+              borderRadius: 3,
+              barPercentage: 0.8,
+              categoryPercentage: 0.78
+            },
+            {
+              label: '영업이익',
+              data: profValues,
+              backgroundColor: rawKeys.map(k =>
+                state.product && state.product !== k ? 'rgba(13, 148, 136, 0.25)' : '#0D9488'
+              ),
+              borderRadius: 3,
+              barPercentage: 0.8,
+              categoryPercentage: 0.78
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 0, left: 0, right: 38, bottom: 0 } },
+          onClick: (_, elements) => {
+            if (!elements.length) return;
+            const clickedKey = rawKeys[elements[0].index];
+            state.product = (state.product === clickedKey) ? null : clickedKey;
+            updateDashboard();
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtNum(ctx.raw)}원`
+              }
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 4,
+              color: '#475569',
+              font: { size: 9.5, weight: '600' },
+              display: (ctx) => ctx.datasetIndex === 0,
+              formatter: (v) => fmtCompactWon(v)
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              suggestedMax: Math.max(...revValues, 100000) * 1.15,
+              border: { display: false },
+              grid: { color: '#F1F5F9' },
+              ticks: {
+                maxTicksLimit: 4,
+                color: '#64748B',
+                font: { size: 10 },
+                callback: (v) => fmtCompactWon(v)
+              }
+            },
+            y: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: {
+                color: '#1E293B',
+                font: { size: 11, weight: '500' }
+              }
+            }
+          }
+        }
+      });
+    }
+
     function renderComboChart(canvasId, dataset) {
       if (charts[canvasId]) charts[canvasId].destroy();
-
       const rawKeys = dataset.map(d => d.key);
       const revValues = dataset.map(d => d.revenue);
       const profValues = dataset.map(d => d.profit);
       const qtyValues = dataset.map(d => d.qty);
-
       const ctx = document.getElementById(canvasId).getContext('2d');
+
       charts[canvasId] = new Chart(ctx, {
         data: {
           labels: rawKeys,
           datasets: [
             {
               type: 'line',
-              label: '합계 판매수량계',
+              label: '판매수량',
               data: qtyValues,
               yAxisID: 'y1',
-              borderColor: '#e35d1e',
-              backgroundColor: '#e35d1e',
+              borderColor: '#F59E0B',
+              backgroundColor: '#F59E0B',
               borderWidth: 2.5,
-              tension: 0.35,
-              pointRadius: 3,
-              pointBackgroundColor: '#e35d1e',
+              tension: 0.3,
+              pointRadius: 4,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#F59E0B',
+              pointBorderWidth: 2,
               order: 0,
               datalabels: {
                 display: true,
-                align: 'bottom',
+                align: 'top',
                 offset: 4,
-                backgroundColor: 'rgba(255,255,255,0.85)',
-                borderRadius: 3,
+                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                borderRadius: 4,
                 padding: { top: 1, bottom: 1, left: 4, right: 4 },
-                color: '#374151',
+                color: '#B45309',
                 font: { size: 10, weight: '700' },
-                formatter: (v) => fmtNum(v)
+                formatter: (v) => `${fmtNum(v)}개`
               }
             },
             {
               type: 'bar',
-              label: '합계 실매출액(원)계',
+              label: '실매출액',
               data: revValues,
               yAxisID: 'y',
               backgroundColor: rawKeys.map(k =>
-                state.category && state.category !== k ? 'rgba(12, 132, 255, 0.3)' : '#0c84ff'
+                state.category && state.category !== k ? 'rgba(37, 99, 235, 0.25)' : '#2563EB'
               ),
-              borderRadius: 2,
-              barPercentage: 0.8,
+              borderRadius: 4,
+              barPercentage: 0.76,
               categoryPercentage: 0.65,
               order: 1,
-              datalabels: {
-                anchor: 'end',
-                align: 'end',
-                offset: 1,
-                color: '#374151',
-                font: { size: 10, weight: '600' },
-                formatter: (v) => fmtNum(v)
-              }
+              datalabels: { display: false }
             },
             {
               type: 'bar',
-              label: '합계 영업이익(원)계',
+              label: '영업이익',
               data: profValues,
               yAxisID: 'y',
               backgroundColor: rawKeys.map(k =>
-                state.category && state.category !== k ? 'rgba(7, 27, 130, 0.3)' : '#071b82'
+                state.category && state.category !== k ? 'rgba(13, 148, 136, 0.25)' : '#0D9488'
               ),
-              borderRadius: 2,
-              barPercentage: 0.8,
+              borderRadius: 4,
+              barPercentage: 0.76,
               categoryPercentage: 0.65,
               order: 2,
-              datalabels: {
-                anchor: 'end',
-                align: 'end',
-                offset: 1,
-                color: '#374151',
-                font: { size: 10, weight: '600' },
-                formatter: (v) => fmtNum(v)
-              }
+              datalabels: { display: false }
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 22, left: 4, right: 6, bottom: 0 } },
+          layout: { padding: { top: 22, left: 0, right: 4, bottom: 0 } },
           onClick: (_, elements) => {
             if (!elements.length) return;
             const clickedKey = rawKeys[elements[0].index];
@@ -900,31 +1308,32 @@
             x: {
               grid: { display: false },
               border: { display: false },
-              ticks: { color: '#374151', font: { size: 11, weight: '500' } }
+              ticks: { color: '#334155', font: { size: 11, weight: '600' } }
             },
             y: {
               position: 'left',
               beginAtZero: true,
               suggestedMax: Math.max(...revValues, 100000) * 1.18,
               border: { display: false },
-              grid: { color: '#eef0f3' },
+              grid: { color: '#F1F5F9' },
               ticks: {
-                maxTicksLimit: 3,
-                color: '#6b7280',
+                maxTicksLimit: 4,
+                color: '#64748B',
                 font: { size: 10 },
-                callback: (v) => fmtMillion(v)
+                callback: (v) => fmtCompactWon(v)
               }
             },
             y1: {
               position: 'right',
               beginAtZero: true,
-              suggestedMax: Math.max(...qtyValues, 10) * 1.15,
+              suggestedMax: Math.max(...qtyValues, 10) * 1.25,
               border: { display: false },
               grid: { drawOnChartArea: false },
               ticks: {
-                maxTicksLimit: 3,
-                color: '#6b7280',
-                font: { size: 10 }
+                maxTicksLimit: 4,
+                color: '#B45309',
+                font: { size: 10 },
+                callback: (v) => `${fmtNum(v)}개`
               }
             }
           }
@@ -932,15 +1341,13 @@
       });
     }
 
-    // 도넛 차트 (연령대별 판매 수량 / 회원등급별 총 매출액)
-    function renderDonutChart(canvasId, dataset, valueKey, filterKey, colors, centerText, isMoney) {
+    function renderDonutChart(canvasId, dataset, valueKey, filterKey, colors, centerText, centerSub, isMoney) {
       if (charts[canvasId]) charts[canvasId].destroy();
-
       const labels = dataset.map(d => d.key);
       const values = dataset.map(d => d[valueKey]);
       const sum = values.reduce((a, b) => a + b, 0);
-
       const ctx = document.getElementById(canvasId).getContext('2d');
+
       charts[canvasId] = new Chart(ctx, {
         type: 'doughnut',
         data: {
@@ -949,17 +1356,17 @@
             data: values,
             backgroundColor: labels.map((lbl, idx) => {
               const base = colors[idx % colors.length];
-              return (state[filterKey] && state[filterKey] !== lbl) ? base + '4D' : base;
+              return (state[filterKey] && state[filterKey] !== lbl) ? base + '40' : base;
             }),
-            borderColor: '#ffffff',
-            borderWidth: 1.5,
-            cutout: '50%'
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+            cutout: '62%'
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 18, bottom: 18, left: 10, right: 6 } },
+          layout: { padding: { top: 4, bottom: 4, left: 4, right: 4 } },
           onClick: (_, elements) => {
             if (!elements.length) return;
             const clickedKey = labels[elements[0].index];
@@ -967,26 +1374,30 @@
             updateDashboard();
           },
           plugins: {
-            centerText: { text: centerText },
+            centerText: { text: centerText, sub: centerSub },
             legend: {
-              position: 'right',
+              position: 'bottom',
               labels: {
                 usePointStyle: true,
                 pointStyle: 'circle',
                 boxWidth: 8,
                 boxHeight: 8,
                 padding: 10,
-                color: '#374151',
+                color: '#334155',
                 font: { size: 10.5, weight: '500' },
                 generateLabels: (chart) => {
                   const data = chart.data;
-                  return data.labels.map((label, i) => ({
-                    text: label.length > 9 ? label.slice(0, 9) + '...' : label,
-                    fullText: label,
-                    fillStyle: data.datasets[0].backgroundColor[i],
-                    strokeStyle: 'transparent',
-                    index: i
-                  }));
+                  return data.labels.map((label, i) => {
+                    const v = data.datasets[0].data[i];
+                    const pct = sum ? Math.round((v / sum) * 100) : 0;
+                    const short = label.replace('(대학생)', '').replace('(사회초년생)', '');
+                    return {
+                      text: `${short} (${pct}%)`,
+                      fillStyle: data.datasets[0].backgroundColor[i],
+                      strokeStyle: 'transparent',
+                      index: i
+                    };
+                  });
                 }
               }
             },
@@ -994,31 +1405,20 @@
               callbacks: {
                 label: (ctx) => {
                   const v = ctx.raw;
-                  const pct = sum ? ((v / sum) * 100).toFixed(2) : '0.00';
+                  const pct = sum ? ((v / sum) * 100).toFixed(1) : '0.0';
                   const formatted = isMoney ? `${fmtNum(v)}원` : `${fmtNum(v)}개`;
                   return `${ctx.label}: ${formatted} (${pct}%)`;
                 }
               }
             },
             datalabels: {
-              anchor: 'end',
-              align: 'end',
-              offset: 2,
-              color: '#374151',
-              font: { size: 9.5, weight: '600' },
-              formatter: (v) => {
-                if (!sum || v === 0) return '';
-                const pct = ((v / sum) * 100).toFixed(2);
-                const mainVal = isMoney ? fmtDonutMillion(v) : fmtNum(v);
-                return `${mainVal}\n(${pct}%)`;
-              }
+              display: false
             }
           }
         }
       });
     }
 
-    // 6. 필터 초기화 버튼
     document.getElementById('btnReset').addEventListener('click', () => {
       state.region.clear();
       state.channel.clear();
@@ -1031,11 +1431,9 @@
       updateDashboard();
     });
 
-    // 7. 엑셀 파일 교체 업로드 기능
     document.getElementById('excelUpload').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = (evt) => {
         const workbook = XLSX.read(evt.target.result, { type: 'binary' });
@@ -1043,7 +1441,6 @@
           ? '커머스_판매데이터'
           : workbook.SheetNames[0];
         const json = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
-
         if (json.length > 0) {
           rawData = json.map(row => ({
             region: String(row['권역'] || '').replace(/\(.*\)/g, '').trim(),
@@ -1064,7 +1461,6 @@
       reader.readAsBinaryString(file);
     });
 
-    // 초기 실행
     renderSlicers();
     updateDashboard();
   </script>
