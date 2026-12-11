@@ -1,3 +1,21 @@
+새로 첨부해 주신 이미지에서 변경된 핵심 부분을 반영하여 **`index.html`** 전체 코드를 수정했습니다.
+
+### 이전 버전 대비 변경 사항
+
+* **첫 번째 KPI 카드 지표 및 표기 수정:** 기존 `총 구독 매출액 (원)`(`4백만`)에서 **`총 매출액(원)`**(`4,370,100` — 구독료매출 + 광고부가매출 합계 및 콤마 단위 숫자 표기)으로 변경했습니다.
+
+
+* **상단 레이아웃 비율 정밀 조정:** 좌측 타이틀 바의 가로 너비와 우측 슬라이서(`구독월`, `요금제 (플랜)`) 비율을 새 캡처 화면과 동일하게 맞췄습니다.
+
+
+
+---
+
+### GitHub 업로드용 수정된 `index.html` 코드
+
+기존 GitHub 저장소의 `index.html` 내용을 아래 코드로 전체 덮어쓰기(Edit > Commit changes) 하시면 Vercel에도 자동으로 반영됩니다.
+
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -46,7 +64,7 @@
     /* 상단 타이틀 & 슬라이서 영역 */
     .header-row {
       display: grid;
-      grid-template-columns: 1.35fr 1fr 1.15fr;
+      grid-template-columns: 1.45fr 1fr 1.15fr;
       gap: 14px;
       align-items: center;
       margin-bottom: 12px;
@@ -411,8 +429,8 @@
     <!-- 핵심 KPI 4종 -->
     <div class="kpi-row">
       <div class="kpi-card">
-        <div class="kpi-title">총 구독 매출액 (원)</div>
-        <div class="kpi-num" id="kpiSubRev" title="상세: 3,987,000원">4백만</div>
+        <div class="kpi-title">총 매출액(원)</div>
+        <div class="kpi-num" id="kpiTotRev">4,370,100</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-title">총 구독자 수</div>
@@ -484,7 +502,7 @@
   <script>
     Chart.register(ChartDataLabels);
 
-    // 1. 첨부된 시험 데이터.xlsx (OTT_구독시청데이터 420건) 내장 데이터
+    // 1. 시험 데이터.xlsx (OTT_구독시청데이터 420건) 내장 데이터
     const DICT = {
       plans: ['대학생 연합할인팩', '베이직(광고형)', '스탠다드', '프리미엄(4K)'],
       genres: ['드라마/시리즈', '예능/리얼리티', '영화/애니메이션', '스포츠 생중계', '다큐/교양'],
@@ -677,15 +695,13 @@
       document.getElementById('filterStatus').textContent =
         tags.length ? `필터: ${tags.join(' · ')} (${filtered.length}건)` : `전체 ${filtered.length}건`;
 
-      // KPI 계산
-      const sumSubRev = filtered.reduce((s, d) => s + d.subRev, 0);
+      // KPI 계산 (총 매출액 = totRev 합계)
+      const sumTotRev = filtered.reduce((s, d) => s + d.totRev, 0);
       const subCnt = filtered.length;
       const avgWatch = subCnt ? Math.round(filtered.reduce((s, d) => s + d.watch, 0) / subCnt) : 0;
       const avgRating = subCnt ? (filtered.reduce((s, d) => s + d.rating, 0) / subCnt).toFixed(2) : '0.00';
 
-      const kpiRevEl = document.getElementById('kpiSubRev');
-      kpiRevEl.textContent = Math.round(sumSubRev / 1000000) + '백만';
-      kpiRevEl.title = `정확한 구독 매출 합계: ${fmtNum(sumSubRev)}원`;
+      document.getElementById('kpiTotRev').textContent = fmtNum(sumTotRev);
       document.getElementById('kpiSubCnt').textContent = fmtNum(subCnt);
       document.getElementById('kpiAvgWatch').textContent = fmtNum(avgWatch);
       document.getElementById('kpiRating').textContent = avgRating;
@@ -1202,3 +1218,5 @@
   </script>
 </body>
 </html>
+
+```
